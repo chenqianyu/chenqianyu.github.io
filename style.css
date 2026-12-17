@@ -147,12 +147,5 @@ div.repo:hover{border-color:var(--line)}
 .repo small.soon{color:var(--mute)}
 /* wide screens: use the full width beside the profile column */
 .main{max-width:none}
-.main .about p{max-width:80ch}
-@media(min-width:1200px){
-.main .about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:0 56px;align-items:start}
-.main .about h2{grid-column:1/-1}
-.main .about>div{display:contents}
-.main .about>div>p{grid-column:1}
-.main .facts{grid-column:2;grid-row:2/span 4;margin-top:6px}
-.main .skills{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+.main .about p{max-width:none}
+@media(min-width:1200px){.main .skills{grid-template-columns:repeat(3,minmax(0,1fr))}}
