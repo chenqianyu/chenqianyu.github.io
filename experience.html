@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · Qianyu Chen</title>
+<meta name="claude:search" content="A personal professional homepage for an AI scientist working on privacy-preserving computer vision for medical imaging, split into pages for about, research, publications, projects, experience and contact. It has a deep teal header with a portrait photo and clean white sections, like a researcher portfolio or CV website.">
+<meta name="description" content="Dr. Qianyu Chen, AI scientist working on federated learning, privacy-preserving computer vision and AI for medical imaging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Pages"><div class="w">
+  <a class="me" href="index.html">Qianyu Chen</a>
+  <div class="links"><a href="index.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="experience.html" class="on" aria-current="page">Experience</a><a href="contact.html">Contact</a></div>
+</div></nav>
+<header class="ph band"><div class="w"><h1>Experience and education</h1></div></header>
+<section class="band alt" id="experience"><div class="w">
+  <div class="tl">
+    <div><h3 class="k">Work</h3><div id="work"></div></div>
+    <div><h3 class="k">Education</h3><div id="edu"></div></div>
+  </div>
+  <div class="next"><a href="contact.html">Next: Contact →</a></div>
+</div></section>
+
+<footer><div class="w">© 2026 Qianyu Chen · Singapore · <a href="mailto:charlottechanqy@gmail.com">charlottechanqy@gmail.com</a></div></footer>
+<script>
+{
+const work=[
+ {d:'2021 – now',h:'TUMCREATE, Singapore',o:'CellFACE project',r:['Research Fellow, Jul 2026 – now','Research Associate, Sep 2021 – Jun 2026'],b:['Developed an RL-enhanced federated learning framework for simulated multi-center studies, distilling knowledge across segmentation and object detection models for generalization. A Q-learning agent selects which sites join each training round, optimising the federation and limiting the effect of unreliable sites, for example those with contaminated or mislabelled data','Developed an AI-enhanced image processing pipeline with a distance-based graph that detects cellular aggregate biomarkers in digital holographic microscopy data for point-of-care diagnosis, and deployed and tested the software for image analysis and monitoring of biomarker kinetics','Cost centre manager for the project budget: approved or rejected expenditure, and reviewed and projected the budget for each new year and project phase','Co-wrote the team\'s proposal that won an Innovation Grant 2.0 (IG2.0) from Singapore\'s National Research Foundation (NRF) to commercialise the technology, then worked on the business plan, defined beachhead customers, analysed the market and interviewed potential customers to gather feedback']},
+ {d:'2020 – 2021',h:'Research Engineer',o:'National University of Singapore · A*STAR Cyber-Physical Production System project',b:['Short-term energy forecasting with LSTM, VAR and SARIMA models','Scenario generation for dynamic resource planning with K-means']},
+ {d:'2018 – 2019',h:'Data Analyst',o:'Keyteo Consulting, Singapore · BNP Paribas transaction profiling',b:['Data modelling and integration in SQL','Monthly Tableau dashboards and recertification reports covering business lines in all APAC countries']},
+ {d:'2018',h:'Machine Learning Intern',o:'iAPPS Pte Ltd, Singapore',b:['Built text and voice chatbots with Rasa and Google Dialogflow']}
+];
+const edu=[
+ {d:'2021 – 2026',h:'Dr.-Ing.',o:'Technical University of Munich · Chair of Data Processing',b:['Thesis: Federated Cell Detection for Aggregate Quantification in Multi-Center Study','Supervisor: Prof. Klaus Diepold']},
+ {d:'2019 – 2020',h:'M.Sc. Mathematics',o:'National University of Singapore',b:['Projects on shallow-deep networks, statistical modelling in R, and gradient descent methods for optimisation']},
+ {d:'2017 – 2018',h:'Graduate Diploma in Systems Analysis',o:'National University of Singapore',b:['Built an inventory system with SQL Server, a C# web app and a Java Android app']},
+ {d:'2013 – 2017',h:'B.Sc. Mathematics and Applied Mathematics',o:'Jiangsu University, China',b:[]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ev=a=>a.map(e=>`<div class="ev"><div class="d">${esc(e.d)}</div><div><h3>${esc(e.h)}</h3><div class="o">${esc(e.o)}</div>${e.r?`<div class="r">${e.r.map(esc).join('<br>')}</div>`:''}${e.b.length?`<ul>${e.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>`).join('');
+document.getElementById('work').innerHTML=ev(work);
+document.getElementById('edu').innerHTML=ev(edu);
+}
+</script>
+</body>
+</html>
